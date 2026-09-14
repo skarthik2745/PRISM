@@ -93,13 +93,14 @@ const MedicineReminder: React.FC<MedicineReminderProps> = ({ user }) => {
     loadPharmacies();
     loadMedicines();
     loadManualPharmacies();
-    
-    // Start medicine reminder checker
-    const interval = setInterval(checkReminders, 60000); // Check every minute
-    checkReminders(); // Check immediately
-    
+  }, [user.id]);
+
+  useEffect(() => {
+    const interval = setInterval(checkReminders, 60000);
+    checkReminders();
+
     return () => clearInterval(interval);
-  }, [user.id, medicines, emergencyContacts]);
+  }, [medicines, emergencyContacts]);
 
   const loadManualPharmacies = () => {
     try {

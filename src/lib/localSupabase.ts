@@ -67,8 +67,13 @@ const seedData: Record<string, Row[]> = {
   consultations: [],
   nutrition_data: [],
   medicine_logs: [],
-  medicine_emergency_contacts: [],
-  medicine_details: [],
+  medicine_emergency_contacts: [
+    { id: 'medicine-contact-1', user_id: patientId, contact_name: 'Jordan Morgan', phone_number: '+1 (555) 010-1000', relationship: 'Family', is_primary: true, created_at: isoDate(10), updated_at: isoDate(10) },
+  ],
+  medicine_details: [
+    { id: 'medicine-detail-1', user_id: patientId, medicine_name: 'Lisinopril', dosage: '10 mg', frequency: '1', start_date: isoDate(30).slice(0, 10), instructions: 'Take with water', reminder_times: ['08:00'], times_per_day: 1, is_active: true, created_at: isoDate(30), updated_at: isoDate(0) },
+    { id: 'medicine-detail-2', user_id: patientId, medicine_name: 'Vitamin D3', dosage: '1000 IU', frequency: '1', start_date: isoDate(30).slice(0, 10), instructions: 'Take after dinner', reminder_times: ['20:00'], times_per_day: 1, is_active: true, created_at: isoDate(30), updated_at: isoDate(0) },
+  ],
   pharmacies: [],
   health_cards: [],
   health_card_updates: [],
